@@ -1,0 +1,6 @@
+[package]
+name = "minimal-walker"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Zero-dependency Rust reference implementation of graph-harness: Tarjan SCC=1 check, coverage-guided graph random walk, sibling isolation, and ddmin minimal shrinking."
