@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/public/graph-harness.svg" alt="graph-harness logo" width="96" height="96">
+  <img src="docs/public/graph-harness.svg" alt="graph-harness logo" width="104" height="104">
 
   <h1>graph-harness</h1>
 

@@ -1,19 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
   <title id="title">graph-harness</title>
-  <desc id="desc">Minimal geometric strongly-connected 3-node state graph cycle inside a dark charcoal square emblem.</desc>
-  <rect width="128" height="128" rx="28" fill="#161922"/>
-  <!-- Outer boundary ring (quarantined pure core) -->
-  <rect x="14" y="14" width="100" height="100" rx="18" fill="none" stroke="#2d3548" stroke-width="2.5"/>
-  <!-- Directed edges forming a clean SCC=1 cycle -->
-  <path d="M47 41 L81 41" fill="none" stroke="#8b9ee0" stroke-width="5.5" stroke-linecap="round"/>
-  <path d="M88 53 L71 81" fill="none" stroke="#8b9ee0" stroke-width="5.5" stroke-linecap="round"/>
-  <path d="M57 81 L40 53" fill="none" stroke="#fafafa" stroke-width="5.5" stroke-linecap="round"/>
-  <!-- Minimal arrowheads -->
-  <path d="M74 34 L82 41 L74 48" fill="none" stroke="#8b9ee0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M79 81 L70 83 L69 73" fill="none" stroke="#8b9ee0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M36 61 L39 51 L48 55" fill="none" stroke="#fafafa" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Three crisp state nodes -->
-  <circle cx="38" cy="41" r="9.5" fill="#161922" stroke="#fafafa" stroke-width="5.5"/>
-  <circle cx="90" cy="41" r="9.5" fill="#161922" stroke="#8b9ee0" stroke-width="5.5"/>
-  <circle cx="64" cy="88" r="9.5" fill="#5e7ce2" stroke="#5e7ce2" stroke-width="4"/>
+  <desc id="desc">Precision geometric emblem of graph-harness: a quarantined pure-core boundary frame enclosing a strongly connected three-node directed state graph (SCC=1).</desc>
+  <defs>
+    <!-- Deep obsidian-indigo tile surface -->
+    <linearGradient id="tileBg" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2334"/>
+      <stop offset="52%" stop-color="#141825"/>
+      <stop offset="100%" stop-color="#0E111B"/>
+    </linearGradient>
+    <!-- Subtle top-lit tile bevel rim for crisp legibility on both light & dark themes -->
+    <linearGradient id="tileRim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="36%" stop-color="#9FB2F0" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+    </linearGradient>
+    <!-- Quarantined pure-core inner boundary frame -->
+    <linearGradient id="coreFrame" x1="64" y1="14" x2="64" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F5E85" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#29324A" stop-opacity="0.60"/>
+    </linearGradient>
+    <!-- Subtle ambient light behind bottom focal node -->
+    <radialGradient id="apexGlow" cx="64.00" cy="86.83" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A85F2" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#6A85F2" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#6A85F2" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Directional edge gradients expressing clockwise SCC=1 flow -->
+    <linearGradient id="edgeAB" x1="52.90" y1="41.80" x2="74.70" y2="41.80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E9FC"/>
+      <stop offset="100%" stop-color="#93A9F2"/>
+    </linearGradient>
+    <linearGradient id="edgeBC" x1="82.55" y1="54.70" x2="71.30" y2="74.19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93A9F2"/>
+      <stop offset="100%" stop-color="#6E88EB"/>
+    </linearGradient>
+    <linearGradient id="edgeCA" x1="56.90" y1="74.54" x2="45.65" y2="55.05" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8FA5F0"/>
+      <stop offset="100%" stop-color="#F7F9FE"/>
+    </linearGradient>
+    <!-- Bottom focal node fill -->
+    <linearGradient id="apexFill" x1="64.00" y1="76.03" x2="64.00" y2="97.63" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#89A2F7"/>
+      <stop offset="52%" stop-color="#617DE5"/>
+      <stop offset="100%" stop-color="#4861C4"/>
+    </linearGradient>
+    <linearGradient id="apexRim" x1="64.00" y1="76.03" x2="64.00" y2="97.63" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4ECFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#7B94F0" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer squircle tile -->
+  <rect width="128" height="128" rx="28" fill="url(#tileBg)"/>
+  <rect x="1.25" y="1.25" width="125.5" height="125.5" rx="26.75" fill="none" stroke="url(#tileRim)" stroke-width="1.5"/>
+
+  <!-- Soft ambient anchor glow -->
+  <circle cx="64.00" cy="86.83" r="34" fill="url(#apexGlow)"/>
+
+  <!-- Quarantined Pure-Core boundary frame -->
+  <rect x="14.5" y="14.5" width="99" height="99" rx="17.5" fill="none" stroke="url(#coreFrame)" stroke-width="1.85"/>
+
+  <!-- Subtle inner triangle field -->
+  <polygon points="38.00,41.80 90.00,41.80 64.00,86.83" fill="#6A85F2" fill-opacity="0.05"/>
+
+  <!-- Directed edges (exact equilateral cycle with optically uniform node gaps) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A -> B -->
+    <line x1="52.90" y1="41.80" x2="73.30" y2="41.80" stroke="url(#edgeAB)" stroke-width="4.4"/>
+    <path d="M69.58 45.80 L74.70 41.80 L69.58 37.80" stroke="#93A9F2" stroke-width="4.1"/>
+
+    <!-- B -> C -->
+    <line x1="82.55" y1="54.70" x2="72.00" y2="72.98" stroke="url(#edgeBC)" stroke-width="4.4"/>
+    <path d="M70.40 67.75 L71.30 74.19 L77.33 71.75" stroke="#6E88EB" stroke-width="4.1"/>
+
+    <!-- C -> A (return-to-idle edge) -->
+    <line x1="56.90" y1="74.54" x2="46.35" y2="56.26" stroke="url(#edgeCA)" stroke-width="4.4"/>
+    <path d="M51.68 57.49 L45.65 55.05 L44.75 61.49" stroke="#F7F9FE" stroke-width="4.1"/>
+  </g>
+
+  <!-- Node A (top-left): Entry / Idle state — pure crisp white ring -->
+  <circle cx="38.00" cy="41.80" r="9.20" fill="#141825" stroke="#F7F9FE" stroke-width="4.60"/>
+
+  <!-- Node B (top-right): Active / Transitioning state — periwinkle-indigo ring -->
+  <circle cx="90.00" cy="41.80" r="9.20" fill="#141825" stroke="#93A9F2" stroke-width="4.60"/>
+
+  <!-- Node C (bottom apex): Verified invariant-locked focal node -->
+  <circle cx="64.00" cy="86.83" r="10.80" fill="url(#apexFill)"/>
+  <circle cx="64.00" cy="86.83" r="9.95" fill="none" stroke="url(#apexRim)" stroke-width="1.6"/>
+  <circle cx="64.00" cy="86.83" r="3.0" fill="#F7F9FE"/>
 </svg>
