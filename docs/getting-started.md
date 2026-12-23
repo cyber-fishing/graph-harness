@@ -1,6 +1,6 @@
 # 逻辑总览与 3 分钟落地指南
 
-如果你第一次接触 `graph-harness`，不要一上来就从头啃完 13 篇。这一页先用最直白的因果链条，把**整套体系为什么长成今天这样、四块拼图怎么互相咬合、以及怎么在 3 分钟内接到你的真实项目里**一次性讲透。
+如果你第一次接触 `graph-harness`，不要一上来就从头啃完 14 篇。这一页先用最直白的因果链条，把**整套体系为什么长成今天这样、四块拼图怎么互相咬合、以及怎么在 3 分钟内接到你的真实项目里**一次性讲透。
 
 ---
 
@@ -16,10 +16,10 @@ flowchart TD
     A2 --> Q3["痛点 3: 纯核全绿, 真实用户还是翻车<br/>页面溢出、网络乱序、畸形输入、性能崩盘、升级丢库"]
     Q3 --> A3["Part III: 全栈质量防线<br/>Playwright 五维UI + 反AI味UX减法 · 50ms静态治理<br/>Nightly 字节Fuzz · 性能内存 · 安全AuthZ · 升级迁移与真机诚实报告"]
     A3 --> Q4["痛点 4: 接入了 LLM Agent, 还要长期发版运维<br/>模型非确定、macOS排队卡死、上游天天变、依赖 PR 刷屏"]
-    Q4 --> A4["Part IV: Agent 与活着的项目<br/>Agent 工具纯核边界 + pass^k Evals + OTel 追踪<br/>macOS 交叉编译 · 上游 Canary+Bisect · 冷却 Dependabot · 签名公证/SLSA"]
+    Q4 --> A4["Part IV: Agent 与活着的项目<br/>Agent 工具纯核边界 + pass^k Evals + OTel 追踪<br/>macOS 交叉编译 · Canary+Bisect · Dependabot · 签名公证 · 超大型 MergeQueue/DevOps"]
 ```
 
-把这四步再压缩成 **五句人话口诀**，就能覆盖全套 13 篇的精髓：
+把这四步再压缩成 **五句人话口诀**，就能覆盖全套 14 篇的精髓：
 
 1. **只关 15%，放飞 70%**：不要给所有代码画状态图。把真正会出并发、异步、写盘和状态串台的那 ~15% 抽成无 I/O 纯核，其余 ~70% 普通代码随便写，保住开发速度。
 2. **能随机撞的不硬编码，要硬编码的必须 100% 穷尽**：开放组合空间交给覆盖引导随机游走 + `Always / Sometimes` 双断言（撞红即缩成 3–5 步永久哨兵）；有限预期行为集合（路由、弹窗冲突、角色权限）绑定代码枚举 100% 测满，集合外默认全拒。
@@ -37,7 +37,7 @@ flowchart TD
 - **零维护债**：样板脚本过半年就会落后于工具链，而现代 AI 编程助手在读懂精确的判据、四要素契约与三段式报错规范后，**30 秒就能按你项目的真实技术栈现场生成最贴合的实现**。
 
 本仓库只维护三类高密度真源：
-- **13 篇分块原则文档**（本站点全部页面均直接由仓库 `docs/` 构建，零重复拷贝）；
+- **14 篇分块原则文档**（本站点全部页面均直接由仓库 `docs/` 构建，零重复拷贝）；
 - **[AI 原生 Skill（`skills/graph-harness/SKILL.md`）](https://github.com/cyber-fishing/graph-harness/blob/main/skills/graph-harness/SKILL.md)**：给 Antigravity / Claude Code / Codex 直接装载的行动规范；
 - **[项目协作红线模板（`templates/AGENTS.md`）](https://github.com/cyber-fishing/graph-harness/blob/main/templates/AGENTS.md)**：拷进任意项目根目录即可生效的一页纸地图。
 

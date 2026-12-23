@@ -100,4 +100,4 @@ flowchart LR
 
 ---
 
-> 至此，**`graph-harness` 全套 13 篇原则（Part I 架构与图化 → Part II 反水测试引擎 → Part III 全栈质量防线 → Part IV AI Agent 与发版运维）** 形成完整闭环。回到总览入口：[首页与全景导航](index.md) · [逻辑总览与 3 分钟上手](getting-started.md)
+下一篇：[14 · 超大规模仓库的 PR 治理、CI 架构与 DevOps 实战（带 UI 与无 UI 标杆对照）](14-hyperscale-repo-ci-and-devops.md)

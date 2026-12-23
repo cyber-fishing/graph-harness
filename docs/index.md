@@ -42,13 +42,13 @@ features:
 
 传统工程常困在两个极端里：**只写手写场景单测**，改需求全碎且永远撞不出并发/乱序竞态；**全盘形式化证明**，维护成本高过业务本身。而到了强 AI 时代，写实现和写测试的成本大降，却冒出了三个新病：**状态写散（架构腐化）**、**照着自己刚写的代码写水测试（同源共谋）**、以及**满屏卡片闪烁但窄屏溢出/乱序串台的界面**。
 
-`graph-harness` 不堆砌重型框架，而是用 **4 大板块、13 篇模块化原则** 把一整条研发到上线的质量链条扣死：
+`graph-harness` 不堆砌重型框架，而是用 **4 大板块、14 篇模块化原则** 把一整条研发到上线的质量链条扣死：
 
 ```mermaid
 flowchart LR
     P1["Part I · 架构底座与图化<br/>01 切分不变/可变<br/>02 3-6节点正交小图与四要素"] --> P2["Part II · 反水测试引擎<br/>03 开放随机撞 vs 封闭全穷尽<br/>04 双覆盖棘轮 / 自证 / 防共谋<br/>05 分级落地保速度"]
     P2 --> P3["Part III · 全栈质量防线<br/>06 Playwright 五维UI改造<br/>09 50ms静态治理与反Flaky<br/>10 Nightly Fuzz / 性能 / 安全<br/>11 升级迁移 / 真机 / UX减法"]
-    P3 --> P4["Part IV · Agent 与长效发布<br/>12 Agent工具门控 / Evals / OTel<br/>08 macOS交叉编译 / Canary / Dependabot<br/>13 多平台签名公证与防劫持更新"]
+    P3 --> P4["Part IV · Agent 与长效运维<br/>12 Agent工具门控 / Evals / OTel<br/>08 macOS交叉编译 / Canary / Dependabot<br/>13 多平台签名公证 · 14 超大型PR/CI/DevOps"]
     P4 -. "线上 Trace / Crash / 真 Bug<br/>持续沉淀为永久哨兵与回归 Eval" .-> P2
 ```
 
@@ -75,5 +75,6 @@ flowchart LR
 | 仓库越改越乱、测试老抖动，或要补齐 Fuzz / 性能 / 安全 / DB 迁移 | [09 · 机械架构治理与反 Flaky](/09-governance-contracts-and-hygiene) → [10 · Nightly Fuzz、性能内存与安全](/10-deep-testing-perf-and-security) → [11 · 升级、迁移与真机接缝](/11-upgrades-migrations-seams-and-ux) |
 | 正在做带工具调用的大模型 Agent，需要评测（Evals）与可观测性 | [12 · LLM Agent 工具调用、Evals 与 OTel 可观测性](/12-llm-agent-evals-and-observability) |
 | 准备做跨平台发版、绕开 macOS 排队拥堵、追踪高速上游与配 Dependabot | [08 · macOS 交叉编译、上游追踪与 Dependabot](/08-living-project-ci-and-deps) → [13 · 多平台打包、签名公证与防劫持更新](/13-multiplatform-packaging-signing-and-release) |
+| 多人/开源超大型仓库 PR 队列拥堵、Flake 频发、想参考巨头 DevOps 架构 | [14 · 超大规模仓库的 PR 治理、CI 架构与 DevOps 实战](/14-hyperscale-repo-ci-and-devops) |
 
 </div>

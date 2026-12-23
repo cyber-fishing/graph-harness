@@ -75,6 +75,7 @@ description: >-
 - **macOS 交叉编译 CI**：禁用已退役的 `macos-14` 与浮动 `macos-latest`；采用 `macos-15-intel` 交叉编译 `aarch64-apple-darwin`（或 `macos-15` 短超时降级 `macos-15-intel`），守住 `MACOSX_DEPLOYMENT_TARGET`、独立缓存 key、`lipo -archs`、inside-out `codesign` 与 `uname -m` 守卫。
 - **依赖双轨分工**：高频核心上游用 5 阶段 Canary（`ls-remote` → 共享锁文件 → 三端验证 → 自动同步 / 先验旧基线再无盘 `git bisect` + 去重 Issue）；常规生态与 Actions 交给 Dependabot（5 天 `cooldown` + 生态 `minor/patch` 分组 + `ignore` Canary 包 + 全门禁绿灯受控自动合入）。
 - **多平台打包签名与防劫持发布**：单一版本真源 + Draft 先上传再回验字节数与 SHA-256 + `appcast`/包管理器最后发布 + **GitHub Artifact Attestations（SLSA）**；macOS 走 `notarytool`+`stapler`（无证书时诚实用 Homebrew Cask + 零隔离校验脚本）、Windows 走 SignPath / Azure Trusted Signing / RFC 3161 签名与 MSI 升降级卸载实测、Linux 走 DEB/无 root 回滚安装；应用内更新守住 8 条防劫持红线与凭据零入库。
+- **多人/超大规模仓库的 PR 与 DevOps 治理**：开启合并队列（Merge Queue，工作流显式监听 `merge_group`）与批量 Rollup 防止语义合并冲突；按团队规模引入增量选测（Target Determination）、`cargo-nextest`/Playwright `fullyParallel` 耗时均衡分片（每 Worker 隔离 DB）与 `sccache`/Turborepo 远程缓存；CI 严格切分 `blocking` 与 `informing` 看板，对高抖动 Flake 自动隔离检疫、对主干红灯执行先回滚后修（Revert-First）；严守 Fork PR 安全红线（不可信代码只跑无密钥 `pull_request`，禁在 `pull_request_target` 检出执行 Fork 代码，首次外部贡献者须审批，跨特权评论走两段式工作流）；采用固定节拍时间驱动发布列车（Canary/Preview 浸泡 → 冻结 → Stable）。
 
 ---
 

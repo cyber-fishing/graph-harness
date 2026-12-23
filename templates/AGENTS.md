@@ -26,7 +26,7 @@
 ## 三、LLM Agent 与长效发布运维（按项目形态启用）
 
 - **LLM Agent**：确定性工具边界守死乐观锁、沙箱、四级写权限与 `--dry-run` 零副作用；CI 用 VCR 确定性回放 + 故障注入 + 间接提示词注入（IPI）对抗；评测优先代码校验最终世界状态（Outcome），区分 `pass@k` 与 `pass^k`，分离能力/回归集；按 OTel GenAI 规范追踪并硬编码步数/费用/死循环熔断，生产默认脱敏不采明文。
-- **CI 与多平台发布**：macOS 禁用已退役 `macos-14` 与 `macos-latest`，用 `macos-15-intel` 交叉编译（或 `macos-15` 短超时降级）；CI Actions 固定 40 位 SHA；高频上游上 5 阶段 Canary + `git bisect`，常规依赖上 5 天 `cooldown` 分组 Dependabot；发版坚持单一版本真源、Draft 先传后验、SLSA Attestation、防劫持更新链与凭据零入库。
+- **CI、多平台发布与规模化 DevOps**：macOS 禁用已退役 `macos-14` 与 `macos-latest`，用 `macos-15-intel` 交叉编译（或 `macos-15` 短超时降级）；CI Actions 固定 40 位 SHA，外部 Fork PR 不可信代码只跑无密钥 `pull_request`（禁 `pull_request_target` 执行代码）；多协作仓库开启 Merge Queue（工作流监听 `merge_group`）、区分 `blocking`/`informing`、主干红灯先回滚后修、采用固定节拍发布列车；高频上游上 5 阶段 Canary + `git bisect`，常规依赖上 5 天 `cooldown` 分组 Dependabot；发版坚持单一版本真源、Draft 先传后验、SLSA Attestation、防劫持更新链与凭据零入库。
 
 ## 四、验证命令（按项目实际替换）
 

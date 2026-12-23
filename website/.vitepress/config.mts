@@ -117,6 +117,7 @@ export default defineConfig({
           { text: '08 · macOS 交叉编译、上游追踪与 Dependabot', link: '/08-living-project-ci-and-deps' },
           { text: '12 · LLM Agent 工具调用、Evals 与可观测性', link: '/12-llm-agent-evals-and-observability' },
           { text: '13 · 多平台打包、签名公证与防劫持更新', link: '/13-multiplatform-packaging-signing-and-release' },
+          { text: '14 · 超大规模仓库的 PR、CI 与 DevOps', link: '/14-hyperscale-repo-ci-and-devops' },
         ],
       },
     ],

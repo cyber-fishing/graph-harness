@@ -9,7 +9,7 @@
 
   <p>
     <a href="https://cyber-fishing.github.io/graph-harness/"><img src="https://img.shields.io/badge/docs-VitePress%20Site-475896" alt="VitePress Docs Site"></a>
-    <a href="docs/getting-started.md"><img src="https://img.shields.io/badge/handbook-4%20Parts%20%C2%B7%2013%20Chapters-2d3548" alt="4 Parts 13 Chapters"></a>
+    <a href="docs/getting-started.md"><img src="https://img.shields.io/badge/handbook-4%20Parts%20%C2%B7%2014%20Chapters-2d3548" alt="4 Parts 14 Chapters"></a>
     <a href="skills/graph-harness/SKILL.md"><img src="https://img.shields.io/badge/AI%20Skill-ready-2e7d5b" alt="AI Skill Ready"></a>
     <a href="AGENTS.md"><img src="https://img.shields.io/badge/principles-language%20agnostic-556270" alt="Language Agnostic Principles"></a>
   </p>
@@ -18,7 +18,7 @@
     <a href="https://cyber-fishing.github.io/graph-harness/">在线文档站</a> ·
     <a href="docs/getting-started.md">逻辑总览与 3 分钟上手</a> ·
     <a href="#核心逻辑四步咬合">核心逻辑</a> ·
-    <a href="#13-篇分块原则导航">13 篇导航</a> ·
+    <a href="#14-篇分块原则导航">14 篇导航</a> ·
     <a href="skills/graph-harness/SKILL.md">AI Skill</a> ·
     <a href="templates/AGENTS.md">AGENTS 模板</a>
   </p>
@@ -47,7 +47,7 @@
 flowchart LR
     P1["Part I · 架构底座与图化<br/>01 切分不变/可变 · 无I/O纯核<br/>02 3-6节点正交小图 · SCC==1"] --> P2["Part II · 反水测试引擎<br/>03 开放随机撞 vs 封闭全穷尽<br/>04 双覆盖棘轮 · 自证 · 防共谋<br/>05 分级落地保速度"]
     P2 --> P3["Part III · 全栈质量防线<br/>06 Playwright五维UI改造<br/>09 50ms静态治理与反Flaky<br/>10 Nightly Fuzz / 性能 / 安全<br/>11 升级迁移 / 真机 / UX减法"]
-    P3 --> P4["Part IV · Agent 与活着的项目<br/>12 Agent工具门控 / Evals / OTel<br/>08 macOS交叉编译 / Canary / Dependabot<br/>13 多平台签名公证与SLSA更新"]
+    P3 --> P4["Part IV · Agent 与活着的项目<br/>12 Agent工具门控 / Evals / OTel<br/>08 macOS交叉编译 / Canary / Dependabot<br/>13 签名公证 · 14 超大型PR/CI/DevOps"]
     P4 -. "线上 Trace / Crash / 真 Bug<br/>持续沉淀为永久哨兵与回归 Eval" .-> P2
 ```
 
@@ -61,7 +61,7 @@ flowchart LR
    - 补齐 `<50ms` 编译前静态治理与反 Flaky、PR 快门 vs. Nightly 字节级 Fuzz、真实尺度性能内存基线、AuthZ/金丝雀脱敏安全、数据库空库+生产副本双轨迁移、旧后台活会话滚动升级以及真机四态诚实报告。
 4. **把非确定 Agent 关进确定护栏，让项目长期活着（Part IV）**：
    - LLM Agent 工具边界（乐观锁、沙箱、四级写权限、`--dry-run`、步数/费用/死循环熔断）100% 确定性守死；CI 跑 VCR 确定性回放与间接提示词注入对抗，评测看最终世界状态与 `pass^k`，追踪走 OpenTelemetry GenAI；
-   - 发版运维配齐 `macos-15-intel` 交叉编译（避开已退役的 `macos-14` 与 arm64 排队拥堵）、5 阶段上游 Canary 自动 `git bisect`、5 天冷却期分组 Dependabot、三端签名公证、GitHub Artifact Attestations（SLSA）与防劫持安全更新链。
+   - 发版运维配齐 `macos-15-intel` 交叉编译（避开已退役的 `macos-14` 与 arm64 排队拥堵）、5 阶段上游 Canary 自动 `git bisect`、5 天冷却期分组 Dependabot、三端签名公证、GitHub Artifact Attestations（SLSA）与防劫持安全更新链，以及对标 9 个超大型开源仓库的 **Merge Queue / 增量分片 / Flake 隔离 / Fork PR 安全与发布列车** DevOps 策略。
 
 ---
 
@@ -92,7 +92,7 @@ flowchart LR
 
 ---
 
-## 13 篇分块原则导航
+## 14 篇分块原则导航
 
 完整阅读推荐访问 **[在线文档站（支持中文搜索、暗亮主题与交互式 Mermaid 图表）](https://cyber-fishing.github.io/graph-harness/)**，也可以直接在仓库 `docs/` 下阅读（文档站直接以 `docs/` 为唯一真源构建）：
 
@@ -130,6 +130,7 @@ flowchart LR
 | [08 · 让项目“活着”：macOS 交叉编译、上游高速追踪与依赖机器人](docs/08-living-project-ci-and-deps.md) | `macos-14` 退役后的 `macos-15`/`macos-15-intel` 交叉编译序列、5 阶段上游 Canary+Bisect 与冷却期 Dependabot |
 | [12 · LLM Agent 工具调用、评测测试（Evals）与全链路可观测性](docs/12-llm-agent-evals-and-observability.md) | 确定性工具边界与 VCR/IPI 安全对抗、三层评分器与 `pass@k` vs. `pass^k`、OpenTelemetry GenAI 与熔断 |
 | [13 · 多平台打包、代码签名、公证与防劫持发布流水线](docs/13-multiplatform-packaging-signing-and-release.md) | 单一版本真源、Draft 先传后验、SLSA Attestation、macOS/Windows/Linux 签名公证与防劫持更新 8 红线 |
+| [14 · 超大规模仓库的 PR 治理、CI 架构与 DevOps 实战](docs/14-hyperscale-repo-ci-and-devops.md) | 对标 VS Code/Zed/Next.js/Chromium 与 Rust/PyTorch/K8s/ClickHouse/CockroachDB：合并队列、增量分片、Flake 治理、Fork 安全与发布列车 |
 
 ---
 
