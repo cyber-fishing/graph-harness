@@ -1,4 +1,4 @@
-# 09 · 机械架构治理、契约零漂移与测试自身反 Flaky 卫生
+# 08 · 机械架构治理、契约零漂移与测试自身反 Flaky 卫生
 
 > 很多团队明明写了单元测试，半年后仓库还是腐烂成一团泥：单文件涨到 3,000 行、AI 顺手写满 `allow(dead_code)`、后台任务 `spawn` 出去没人回收、前后端接口字段悄悄对不上、CI 测试隔三岔五因为 `sleep(500ms)` 偶发红灯导致大家习惯性点“重跑”。
 >
@@ -77,4 +77,4 @@ Mock 掉 `socket` 或 ORM 只能测出“你以为对方会返回什么”，测
    - 顶层 `permissions` 遵循最小权限原则（默认 `contents: read`，仅发版/自动同步 Job 局部开启 `write`）；
    - `actions/checkout` 默认加 `persist-credentials: false`，防止构建脚本或第三方依赖在 `.git/config` 里读走 `GITHUB_TOKEN`。
 
-下一篇：[10 · 深水区质量防线：CI 节奏分层、字节级 Fuzz、真实尺度性能内存与安全权限矩阵](10-deep-testing-perf-and-security.md)
+下一篇：[09 · 深水区质量防线：CI 节奏分层、字节级 Fuzz、真实尺度性能内存与安全权限矩阵](09-deep-testing-perf-and-security.md)

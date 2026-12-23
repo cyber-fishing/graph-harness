@@ -1,9 +1,9 @@
-# 08 · 让项目“活着”：macOS 交叉编译、上游高速追踪与依赖机器人
+# 12 · 让项目“活着”：macOS 交叉编译、上游高速追踪与依赖机器人
 
 > 一个真正“活着”的项目，不是发完 `v1.0` 就停在那里——它会持续合代码、持续发多平台安装包、持续跟进高速演进的上游引擎、并且持续吸收生态里的安全补丁与小版本升级。
 > 如果没有把 **跨平台构建提速**、**上游自动化追踪与二分定位**、以及 **低噪音防投毒的依赖机器人** 做成机械流水线，项目很快就会被“macOS 排队超时”“上游一升就炸”“每周 30 个依赖 PR 刷屏”拖垮。
 >
-> 本篇提炼自 [pica](https://github.com/cyber-fishing/pica)、[retty](https://github.com/cyber-fishing/retty) 与 [sakana](https://github.com/cyber-fishing/sakana) 的现网 GitHub Actions 实战，给出可直接让 AI 按项目语言落地的序列结构、验收标准与防坑红线。
+> 本篇提炼自 [pica](https://github.com/cyber-fishing/pica)、[retty](https://github.com/cyber-fishing/retty) 与 [sakana](https://github.com/cyber-fishing/sakana) 的现网实战；下方以 GitHub Actions 为参考示例给出序列结构与防坑思路，其他 CI 平台（GitLab CI / Buildkite 等）按同一逻辑等价实现即可。
 
 ---
 
@@ -190,4 +190,4 @@ updates:
 - [ ] **防共谋红线入库**：配置 `.github/CODEOWNERS`，把状态图目录、`observe()` 桥接、棘轮基线和核心门禁脚本纳入人工必审。
 - [ ] **自动合并严格卡门禁**：只对低风险 `patch` / dev 依赖启用自动合并，且必须等 `graph-harness` 全套机械门禁变绿。
 
-延伸阅读（Part IV）：[12 · LLM Agent 工具调用、评测测试与可观测性](12-llm-agent-evals-and-observability.md) · [13 · 多平台打包、代码签名、公证与防劫持发布流水线](13-multiplatform-packaging-signing-and-release.md) · [14 · 超大规模仓库的 PR 治理、CI 架构与 DevOps 实战](14-hyperscale-repo-ci-and-devops.md)
+下一篇：[13 · 多平台打包、代码签名、公证与防劫持发布流水线](13-multiplatform-packaging-signing-and-release.md)

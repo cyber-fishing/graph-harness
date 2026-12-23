@@ -63,7 +63,7 @@ export default defineConfig({
       { text: 'Part I · 架构与图化', link: '/01-immutability-first' },
       { text: 'Part II · 测试引擎', link: '/03-random-walk-and-invariants' },
       { text: 'Part III · 全栈防线', link: '/06-ui-audit-and-playwright-refactoring' },
-      { text: 'Part IV · Agent 与运维', link: '/12-llm-agent-evals-and-observability' },
+      { text: 'Part IV · Agent 与运维', link: '/11-llm-agent-evals-and-observability' },
       {
         text: '直接可用资产',
         items: [
@@ -87,14 +87,14 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Part I · 架构底座与程序图化',
+        text: 'Part I · 底座心法：架构与图化（必读）',
         items: [
           { text: '01 · 先把“不变的”和“会变的”切开', link: '/01-immutability-first' },
           { text: '02 · 怎么把程序画成图', link: '/02-program-as-graph' },
         ],
       },
       {
-        text: 'Part II · 核心测试引擎与反水测试',
+        text: 'Part II · 底座心法：反水测试（必读）',
         items: [
           { text: '03 · 图上随机行走与反水测试铁律', link: '/03-random-walk-and-invariants' },
           { text: '04 · 双覆盖率、种 Bug 自证与防共谋', link: '/04-coverage-and-mutation' },
@@ -102,20 +102,20 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Part III · 全栈质量防线',
+        text: 'Part III · 专题参考：全栈防线（按需）',
         items: [
-          { text: '06 · Playwright 与五维 UI 审计改造', link: '/06-ui-audit-and-playwright-refactoring' },
+          { text: '06 · UI 五维审计与 Playwright 改造', link: '/06-ui-audit-and-playwright-refactoring' },
           { text: '07 · 真实猎虫账本与业界顶尖经验', link: '/07-real-bugs-and-industry-playbook' },
-          { text: '09 · 机械架构治理、契约与反 Flaky', link: '/09-governance-contracts-and-hygiene' },
-          { text: '10 · CI 分层、字节 Fuzz、性能与安全', link: '/10-deep-testing-perf-and-security' },
-          { text: '11 · 升级迁移、真机接缝与 UX 减法', link: '/11-upgrades-migrations-seams-and-ux' },
+          { text: '08 · 机械架构治理、契约与反 Flaky', link: '/08-governance-contracts-and-hygiene' },
+          { text: '09 · CI 分层、字节 Fuzz、性能与安全', link: '/09-deep-testing-perf-and-security' },
+          { text: '10 · 升级迁移、真机接缝与 UX 减法', link: '/10-upgrades-migrations-seams-and-ux' },
         ],
       },
       {
-        text: 'Part IV · AI Agent 与发版运维',
+        text: 'Part IV · 专题参考：Agent 与运维（按需）',
         items: [
-          { text: '08 · macOS 交叉编译、上游追踪与 Dependabot', link: '/08-living-project-ci-and-deps' },
-          { text: '12 · LLM Agent 工具调用、Evals 与可观测性', link: '/12-llm-agent-evals-and-observability' },
+          { text: '11 · LLM Agent 工具调用、Evals 与可观测性', link: '/11-llm-agent-evals-and-observability' },
+          { text: '12 · macOS 交叉编译、上游追踪与 Dependabot', link: '/12-living-project-ci-and-deps' },
           { text: '13 · 多平台打包、签名公证与防劫持更新', link: '/13-multiplatform-packaging-signing-and-release' },
           { text: '14 · 超大规模仓库的 PR、CI 与 DevOps', link: '/14-hyperscale-repo-ci-and-devops' },
         ],

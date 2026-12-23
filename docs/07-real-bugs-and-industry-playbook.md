@@ -58,4 +58,4 @@ flowchart LR
 - **Nicolas Dubien (`fast-check`)**: *Model-based testing / UI testing with `fc.commands` & Playwright*
 - **Playwright Docs & `@axe-core/playwright`**: Network routing (`page.route`), Trace Viewer, Accessibility Testing
 
-下一篇（Part III 继续）：[09 · 机械架构治理、契约零漂移与测试自身反 Flaky 卫生](09-governance-contracts-and-hygiene.md)（若直接看持续运维与 CI，可跳转 [08 · 让项目“活着”：macOS 交叉编译、上游追踪与依赖机器人](08-living-project-ci-and-deps.md)）
+下一篇：[08 · 机械架构治理、契约零漂移与测试自身反 Flaky 卫生](08-governance-contracts-and-hygiene.md)

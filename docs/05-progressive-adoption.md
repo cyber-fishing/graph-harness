@@ -69,25 +69,18 @@ flowchart LR
 
 ---
 
-## 四、这套方法论的思想脉络（供延伸阅读）
+## 四、思想脉络与延伸阅读
 
-`graph-harness` 并非凭空发明，而是把分布式系统、编译测试、前端模型驱动与 AI 协作领域经过实战验证的思想，裁剪成面向 AI 时代的一套轻量组合（完整外部技术博客与开源仓库横向拆解见 [第 07 篇](07-real-bugs-and-industry-playbook.md)）：
-
-| 思想来源 | 我们吸收了什么 | 我们刻意去掉了什么 |
-|---|---|---|
-| **Antithesis & FoundationDB DST** | `Always`（不变量）vs. `Sometimes`（深水区可达性）双断言、虚拟时钟、种子复现、主动故障注入（Buggify） | 不要求引入重型定制虚拟机，在应用纯核与 Playwright `page.route` 里零成本复刻 |
-| **TigerBeetle `TIGER_STYLE` & VOPR** | 显式资源上限、正反双向断言、单线程确定性仿真 | 不要求普通应用禁止堆内存分配或手写全静态内存池 |
-| **QuickCheck / Hypothesis / Hillel Wayne** | 1/10 代码量的 `ShadowModel` 锁步预言机、代数往返与变形关系、`ddmin` 最小化反例 | 不依赖特定语言重型框架，30–50 行零依赖核心即可跑通 |
-| **`fast-check` & `@xstate/test` + Playwright + `axe-core`** | 图覆盖 + 随机命令流融合、`page.route` 故障注入、编程式几何与无障碍审计 | 不绑死外部状态机框架，也不依赖极易误报的全页像素快照 |
-| **OpenAI *Harness Engineering* (2026)** | 精简地图式 `AGENTS.md`、架构红线机械化、**报错直接附带 AI 可读修复指引** | 不过度堆砌外部脚手架，优先用语言原生类型和极简脚本 |
-| **Zed GPUI / Rune Headless / `cargo-llvm-cov` / `cargo-mutants`** | 无头确定性 UI 帧审计、测试期缩容、分支覆盖率棘轮、变异测试与 `planted_bug` 反证 | 不强制全项目引入重型框架，普通代码保持自由表达 |
+`graph-harness` 并非凭空发明，而是把 Antithesis / FoundationDB / TigerBeetle（确定性仿真、`Always+Sometimes` 与故障边）、QuickCheck / Hypothesis / Hillel Wayne（影子模型、变形关系与 `ddmin` 缩减）、`fast-check` / `@xstate/test` / Playwright（前端模型驱动与五维审计）以及 OpenAI *Harness Engineering*（三段式自愈报错）中经实战检验的思路，裁剪成面向 AI 时代的轻量组合——各思想来源的横向取舍详见 [07 · 真实猎虫账本与业界顶尖测试经验](07-real-bugs-and-industry-playbook.md)。
 
 ---
 
-## 五、立刻上手
+## 五、立刻上手（从这里进入按痛点选读）
+
+前五篇（Part I–II）构成了几乎所有项目都能直接受益的**底座心法**；从第 06 篇起（Part III–IV）是**专题参考手册**，遇到对应痛点再按需翻阅，不必一次全套硬塞：
 
 1. 阅读 [逻辑总览与 3 分钟落地指南](getting-started.md)，把 [`templates/AGENTS.md`](https://github.com/cyber-fishing/graph-harness/blob/main/templates/AGENTS.md) 复制到你的项目根目录，并将验证命令替换成项目实际命令。
 2. 给你的 AI 编程助手安装 [`skills/graph-harness/SKILL.md`](https://github.com/cyber-fishing/graph-harness/blob/main/skills/graph-harness/SKILL.md)。
-3. 挑痛感最强的 **1 个高危模块**，先和 AI 一起划清纯核边界与 3–6 节点正交小图（后端系统核心或 Web 前端 `U1..Un` 均可），让 AI 按项目语言现场生成覆盖引导行走器、不变量断言、五维 UI 审计与覆盖率棘轮。
+3. 挑痛感最强的 **1 个高危模块**，先和 AI 一起划清纯核边界与 3–6 节点正交小图，用你项目最自然的语言和工具落地，其余普通代码继续保持开发速度。
 
-下一篇：[06 · 用 Playwright 与五维 UI 审计闭环改造整个项目](06-ui-audit-and-playwright-refactoring.md)
+下一篇（Part III 专题参考起点）：[06 · 用 Playwright 与五维 UI 审计闭环改造整个项目](06-ui-audit-and-playwright-refactoring.md)

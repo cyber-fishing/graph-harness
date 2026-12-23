@@ -35,7 +35,7 @@ flowchart TD
 
 ### 1. macOS（`.dmg` / `.app.zip` + Homebrew Cask）
 
-macOS 的 `altool` 已彻底废弃，且 `macos-14` 已于 2026-11-02 退役（双架构构建与 `macos-15-intel` 交叉编译细则见 [第 08 篇](08-living-project-ci-and-deps.md)）。签名分发有两条成熟路线：
+macOS 的 `altool` 已彻底废弃，且 `macos-14` 已于 2026-11-02 退役（双架构构建与 `macos-15-intel` 交叉编译细则见 [第 12 篇](12-living-project-ci-and-deps.md)）。签名分发有两条成熟路线：
 
 | 路线 | 适用团队 | 核心步骤与红线 |
 | --- | --- | --- |

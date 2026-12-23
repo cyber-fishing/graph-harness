@@ -1,0 +1,150 @@
+name: Docs Check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build VitePress & verify links, Mermaid, and TOC parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install documentation dependencies
+        working-directory: website
+        run: npm ci
+
+      - name: Build VitePress site (verifies zero dead links & Vue/MathJax compile)
+        working-directory: website
+        run: npm run docs:build
+
+      - name: Verify Mermaid syntax, relative links, and chapter TOC zero-drift
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          root = pathlib.Path(".")
+          errors = []
+          md_files = [
+              p for p in sorted(root.rglob("*.md"))
+              if "node_modules" not in p.parts and ".vitepress" not in p.parts
+          ]
+          valid_headers = (
+              "flowchart ",
+              "graph ",
+              "sequenceDiagram",
+              "stateDiagram",
+              "classDiagram",
+              "erDiagram",
+              "xychart-beta",
+          )
+          mermaid_count = 0
+
+          # 1. Mermaid fences & links across all Markdown files
+          for p in md_files:
+              text = p.read_text(encoding="utf-8")
+              lines = text.splitlines()
+              in_mermaid = False
+              block_lines = []
+              start_line = 0
+              for idx, line in enumerate(lines, 1):
+                  stripped = line.strip()
+                  if not in_mermaid and stripped == "```mermaid":
+                      in_mermaid = True
+                      block_lines = []
+                      start_line = idx
+                  elif in_mermaid and stripped == "```":
+                      in_mermaid = False
+                      mermaid_count += 1
+                      non_empty = [
+                          l.strip()
+                          for l in block_lines
+                          if l.strip() and not l.strip().startswith("%%")
+                      ]
+                      if not non_empty:
+                          errors.append(f"{p}:{start_line}: empty mermaid block")
+                      elif not non_empty[0].startswith(valid_headers):
+                          errors.append(
+                              f"{p}:{start_line}: unsupported mermaid header: {non_empty[0]}"
+                          )
+                      for offset, bl in enumerate(block_lines, start_line + 1):
+                          for m in re.finditer(r'\[([^"\[\]]*[()][^\[\]]*)\]', bl):
+                              errors.append(
+                                  f"{p}:{offset}: unquoted parentheses inside label: {m.group(0)}"
+                              )
+                  elif in_mermaid:
+                      block_lines.append(line)
+              if in_mermaid:
+                  errors.append(f"{p}:{start_line}: unclosed mermaid fence")
+
+              clean = re.sub(r"```[\s\S]*?```", "", text)
+              for m in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", clean):
+                  target = m.group(1).strip()
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target_path = target.split("#", 1)[0]
+                  if not target_path:
+                      continue
+                  if target_path.startswith("/"):
+                      cand1 = root / "docs" / (target_path.lstrip("/") + ".md")
+                      cand2 = root / "docs" / target_path.lstrip("/") / "index.md"
+                      cand3 = root / "docs" / "public" / target_path.lstrip("/")
+                      if not (cand1.exists() or cand2.exists() or cand3.exists()):
+                          errors.append(f"{p}: broken VitePress root link -> {target}")
+                      continue
+                  resolved = (p.parent / target_path).resolve()
+                  if not resolved.exists():
+                      errors.append(f"{p}: broken relative link -> {target}")
+
+          # 2. Zero-drift chapter registry check across docs/, README.md, docs/index.md, and VitePress sidebar
+          chapters = sorted(
+              p.name for p in (root / "docs").glob("[0-9][0-9]-*.md")
+          )
+          readme_text = (root / "README.md").read_text(encoding="utf-8")
+          index_text = (root / "docs/index.md").read_text(encoding="utf-8")
+          vp_text = (root / "website/.vitepress/config.mts").read_text(encoding="utf-8")
+          dist = root / "website/.vitepress/dist"
+
+          for i, ch in enumerate(chapters, 1):
+              prefix = f"{i:02d}-"
+              if not ch.startswith(prefix):
+                  errors.append(f"docs/{ch}: expected sequential prefix {prefix}")
+              stem = ch[:-3]
+              if f"docs/{ch}" not in readme_text:
+                  errors.append(f"README.md missing chapter link docs/{ch}")
+              if f"/{stem}" not in index_text:
+                  errors.append(f"docs/index.md missing chapter link /{stem}")
+              if f"/{stem}" not in vp_text:
+                  errors.append(f"website/.vitepress/config.mts missing sidebar link /{stem}")
+              if not (dist / f"{stem}.html").exists():
+                  errors.append(f"VitePress dist missing {stem}.html")
+
+          print(
+              f"Verified {len(md_files)} markdown files, {mermaid_count} Mermaid blocks, "
+              f"and {len(chapters)} sequential chapters with zero TOC drift."
+          )
+          if errors:
+              print("[DOCS-CHECK FAIL]")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+          print("ALL DOCS CHECKS PASSED!")
+          PY
