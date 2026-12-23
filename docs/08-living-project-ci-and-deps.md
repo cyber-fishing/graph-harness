@@ -189,3 +189,5 @@ updates:
 - [ ] **常规依赖有低噪音 Dependabot**：配置 `.github/dependabot.yml`，配齐 5 天 `cooldown`、按生态 `groups`、`github-actions` 巡检，并 `ignore` 掉 Canary 已接管的包。
 - [ ] **防共谋红线入库**：配置 `.github/CODEOWNERS`，把状态图目录、`observe()` 桥接、棘轮基线和核心门禁脚本纳入人工必审。
 - [ ] **自动合并严格卡门禁**：只对低风险 `patch` / dev 依赖启用自动合并，且必须等 `graph-harness` 全套机械门禁变绿。
+
+延伸阅读（Part IV）：[12 · LLM Agent 工具调用、评测测试与可观测性](12-llm-agent-evals-and-observability.md) · [13 · 多平台打包、代码签名、公证与防劫持发布流水线](13-multiplatform-packaging-signing-and-release.md)
