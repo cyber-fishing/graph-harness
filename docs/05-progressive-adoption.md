@@ -86,8 +86,8 @@ flowchart LR
 
 ## 五、立刻上手
 
-1. 把 [templates/AGENTS.md](../templates/AGENTS.md) 复制到你的项目根目录，把验证命令替换成项目实际命令。
-2. 给你的 AI 编程助手安装 [skills/graph-harness/SKILL.md](../skills/graph-harness/SKILL.md)。
+1. 阅读 [逻辑总览与 3 分钟落地指南](getting-started.md)，把 [`templates/AGENTS.md`](https://github.com/cyber-fishing/graph-harness/blob/main/templates/AGENTS.md) 复制到你的项目根目录，并将验证命令替换成项目实际命令。
+2. 给你的 AI 编程助手安装 [`skills/graph-harness/SKILL.md`](https://github.com/cyber-fishing/graph-harness/blob/main/skills/graph-harness/SKILL.md)。
 3. 挑痛感最强的 **1 个高危模块**，先和 AI 一起划清纯核边界与 3–6 节点正交小图（后端系统核心或 Web 前端 `U1..Un` 均可），让 AI 按项目语言现场生成覆盖引导行走器、不变量断言、五维 UI 审计与覆盖率棘轮。
 
 下一篇：[06 · 用 Playwright 与五维 UI 审计闭环改造整个项目](06-ui-audit-and-playwright-refactoring.md)

@@ -1,86 +1,151 @@
-# graph-harness
+<div align="center">
+  <img src="docs/public/graph-harness.svg" alt="graph-harness logo" width="96" height="96">
 
-> **用极少的边界守住代码表现力，用“程序图 + 反水测试随机行走 + 全栈机械防线 + Agent 评测可观测 + 长效发布运维”让复杂软件既敢大改、又能长期活着。**
+  <h1>graph-harness</h1>
 
-这是一套从多个真实中大型项目（[pica](https://github.com/cyber-fishing/pica) 30 万+行本地桌面文档工作台、[retty](https://github.com/cyber-fishing/retty) 跨平台终端与 SSH 守护进程、**mm** 金融数据湖与 React/Playwright 多端终端、**sakana** 原生桌面启动器与 **pkuhub** 全栈 Web 站点）中实战提炼，并融合 Antithesis / FoundationDB / TigerBeetle / QuickCheck / Hypothesis / Playwright / Anthropic Evals / OpenTelemetry GenAI / Sigstore SLSA 等一线工程标准而成的 **AI 时代全栈软件设计与工程质量原则**。
+  <p><strong>划清极小边界，让 AI 自由写代码，用程序图与全栈机械防线把复杂 Bug 自动撞出来。</strong></p>
+  <p>一套从真实大型项目提炼的 AI 时代工程设计、大规模测试、Agent 评测可观测与多平台发布原则。</p>
+  <p><em>Language-agnostic architecture boundaries, anti-tautology graph testing, 5-pillar UI auditing,<br>LLM agent evals &amp; observability, and living-project CI/release principles.</em></p>
 
-本仓库**刻意不塞任何框架、语言库、示例代码仓或样板脚本**，只保留可直接遵守的分块原则文档、一份给 AI 编程助手的原生 Skill，以及一页纸项目规范模板——让 AI 按你项目的真实语言和现状现场落地，绝不绑死写法。
+  <p>
+    <a href="https://cyber-fishing.github.io/graph-harness/"><img src="https://img.shields.io/badge/docs-VitePress%20Site-475896" alt="VitePress Docs Site"></a>
+    <a href="docs/getting-started.md"><img src="https://img.shields.io/badge/handbook-4%20Parts%20%C2%B7%2013%20Chapters-2d3548" alt="4 Parts 13 Chapters"></a>
+    <a href="skills/graph-harness/SKILL.md"><img src="https://img.shields.io/badge/AI%20Skill-ready-2e7d5b" alt="AI Skill Ready"></a>
+    <a href="AGENTS.md"><img src="https://img.shields.io/badge/principles-language%20agnostic-556270" alt="Language Agnostic Principles"></a>
+  </p>
+
+  <p>
+    <a href="https://cyber-fishing.github.io/graph-harness/">在线文档站</a> ·
+    <a href="docs/getting-started.md">逻辑总览与 3 分钟上手</a> ·
+    <a href="#核心逻辑四步咬合">核心逻辑</a> ·
+    <a href="#13-篇分块原则导航">13 篇导航</a> ·
+    <a href="skills/graph-harness/SKILL.md">AI Skill</a> ·
+    <a href="templates/AGENTS.md">AGENTS 模板</a>
+  </p>
+</div>
 
 ---
 
-## 一句话讲清为什么需要这套原则
+## 为什么传统测试在 AI 时代不够用了？
 
-当软件同时存在并发、异步回调、持久化、复杂 UI、大模型 Agent 调用与多平台发版时，传统开发常卡在两个极端之间：
+只要软件同时出现并发、异步回调、持久化、复杂界面、大模型工具调用或跨平台发版，传统研发就会卡在两个极端里：
 
-- **只靠手写场景单测与人肉点检**：写起来累、改需求测试碎一地，而且只能测到你**提前想到的**那几条路径——真正的线上 Bug 全藏在状态组合、网络乱序、畸形字节、数据库升级、大载荷退化与模型工具越权里。
-- **全盘形式化证明或一刀切重流程**：维护规约比维护代码还贵，扼杀语言表现力和迭代速度。
+- **只写手写场景单测**：写起来累、改一次需求碎一地，而且只能测到你**提前想到的**那几条路径——真正的线上故障全藏在状态组合、网络乱序、畸形输入、数据库原地升级和模型越权里。
+- **全盘形式化证明或一刀切重流程**：维护规约比写业务还贵，直接杀死编程语言的表现力和迭代速度。
 
-**到了强 AI 时代，成本结构变了**：AI 写业务实现、补图和写门禁的成本极低，但放任自由发挥极易带来架构腐化、隐蔽竞态、“永远成立的水测试”与“AI 味泛滥界面”。因此我们用 **4 大板块、13 篇模块化原则** 建立完整闭环：
+**强 AI 时代改变了成本结构，但也带来了三个新坑**：AI 写业务代码和补测试的成本几乎归零，可一旦放任自由发挥，AI 极易同时制造——**① 状态写散（架构迅速腐化）**、**② 照着自己刚写的代码写永远成立的水测试（同源共谋）**、**③ 界面满屏卡片闪烁却在窄屏溢出、乱序串台**。
 
-1. **Part I · 架构底座与程序图化**：先切开不变量与可变量，把高危核心关进无 I/O 纯核，用 3–6 节点正交小图与四要素契约表达骨架，其余 ~70% 代码完全自由写。
-2. **Part II · 核心测试引擎与反水测试闭环**：开放组合空间用覆盖引导随机行走 + `Always/Sometimes` 双断言 + 严格 1-minimal `ddmin` 缩减；封闭预期集 100% 穷尽 + 默认全拒；双覆盖率棘轮 + `planted_bug` 反证 + 4 条防 AI 同源共谋红线。
-3. **Part III · 全栈质量防线**：95% 纯核 + 5% Playwright 五维 UI 审计与反“AI 味”UX 减法；`<50ms` 机械架构治理与契约防漂移；PR 快门 vs. Nightly 字节级 Fuzz；真实尺度性能内存与安全权限矩阵；跨版本升级、DB 迁移与真机诚实报告。
-4. **Part IV · AI Agent 与“活着的项目”发版运维**：LLM Agent 确定性工具边界 + 分层 Evals（`pass@k` vs. `pass^k`）+ OTel GenAI 全链路可观测；macOS 交叉编译 CI、上游 Canary 自动 `git bisect`、冷却期 Dependabot，以及多平台打包签名公证、SLSA 溯源与防劫持更新链。
+`graph-harness` 的答案很克制：**用极少、可机械校验的硬边界管住最致命的 15% 核心与全栈接缝，把其余 ~70% 普通代码的表现力彻底还给开发者和 AI。**
 
 ---
 
-## 全貌一览
+## 核心逻辑：四步咬合
+
+整套方法论不是一百条零散规范的拼盘，而是沿着**“建边界 → 撞逻辑 → 守全栈 → 管 Agent 与发版”**一环扣一环推导出的闭环：
 
 ```mermaid
-flowchart TD
-    A["Part I · 边界与图化<br/>切分不变/可变 · 无I/O纯核 · 正交小图四要素 · SCC==1"] --> B["AI 自由写实现<br/>保留 ~70% 普通代码表达力"]
-    B --> C["Part III · 50ms 静态治理与契约门禁<br/>纯度/单写者 · 文件预算棘轮 · 依赖/许可 · 双向i18n · 零漂移Schema"]
-    C -->|"越界: 三段式自愈指引"| B
-    C --> D["Part II · 反水测试双引擎<br/>开放空间: 随机行走+Always/Sometimes · 封闭集合: 100%穷尽+默认全拒"]
-    D --> E["Part III · 全栈体验与深水区防线<br/>Playwright五维UI+UX减法 · Nightly字节Fuzz · 性能内存 · 安全AuthZ · 升级迁移"]
-    E -->|"撞出 Bug"| F["ddmin 缩成 3-5 步 1-minimal 哨兵 / 沉淀 Crash 语料"]
-    F --> B
-    E -->|"全绿"| G["Part II · 双覆盖棘轮 + 自证 + 4条防共谋红线<br/>Sometimes==100% · planted_bug · 变异抽检"]
-    G --> H["Part IV · Agent 评测可观测与长效发布<br/>Agent Evals(pass^k)+OTel · macOS交叉编译 · 上游Canary+Dependabot · 多平台签名公证+SLSA"]
+flowchart LR
+    P1["Part I · 架构底座与图化<br/>01 切分不变/可变 · 无I/O纯核<br/>02 3-6节点正交小图 · SCC==1"] --> P2["Part II · 反水测试引擎<br/>03 开放随机撞 vs 封闭全穷尽<br/>04 双覆盖棘轮 · 自证 · 防共谋<br/>05 分级落地保速度"]
+    P2 --> P3["Part III · 全栈质量防线<br/>06 Playwright五维UI改造<br/>09 50ms静态治理与反Flaky<br/>10 Nightly Fuzz / 性能 / 安全<br/>11 升级迁移 / 真机 / UX减法"]
+    P3 --> P4["Part IV · Agent 与活着的项目<br/>12 Agent工具门控 / Evals / OTel<br/>08 macOS交叉编译 / Canary / Dependabot<br/>13 多平台签名公证与SLSA更新"]
+    P4 -. "线上 Trace / Crash / 真 Bug<br/>持续沉淀为永久哨兵与回归 Eval" .-> P2
+```
+
+1. **先切界，只关 15%（Part I）**：能做不变量和派生计算的绝不存第二份可变副本；只把真正会出竞态的 ~15% 高危核心关进无 I/O 纯核，用 3–6 节点正交小图写清节点四要素（呈现态、默认全拒白名单、`on_exit` 退出清理、`S1..Sn` 真源权限矩阵），并用 `Tarjan SCC == 1` + 有界 BFS 归零杜绝死胡同。
+2. **反水测试：能随机撞的不硬编码，要硬编码的 100% 穷尽（Part II）**：
+   - **开放组合空间**（状态流转、异步乱序、多实体并发）→ 用覆盖引导随机游走 + **`Always`（步步不变量）+ `Sometimes`（全边与关键竞态命中 `> 0`）** 双断言，撞红即用严格 1-minimal `ddmin` 缩成 3–5 步永久回归哨兵；
+   - **封闭预期集合**（路由清单、浮层排他矩阵、角色权限表）→ 绑定代码枚举 **100% 穷尽 + 集合外默认全拒**；
+   - 用 **`planted_bug` 反证**检验审计器自身不放水，用 **4 条人审红线**防 AI 顺手改松图拓扑、`observe()`、棘轮基线或不变量。
+3. **纯核抓逻辑，全栈防线守住真实渲染与线上深水区（Part III）**：
+   - 前端采用 **95% 零 DOM 纯核 + 5% Playwright 五维 UI 体检（`R/H/G&S/A/F&B` + `S1–S5`）+ 反“AI 味”三数 UX 减法**，敢对整个项目做大重构；
+   - 补齐 `<50ms` 编译前静态治理与反 Flaky、PR 快门 vs. Nightly 字节级 Fuzz、真实尺度性能内存基线、AuthZ/金丝雀脱敏安全、数据库空库+生产副本双轨迁移、旧后台活会话滚动升级以及真机四态诚实报告。
+4. **把非确定 Agent 关进确定护栏，让项目长期活着（Part IV）**：
+   - LLM Agent 工具边界（乐观锁、沙箱、四级写权限、`--dry-run`、步数/费用/死循环熔断）100% 确定性守死；CI 跑 VCR 确定性回放与间接提示词注入对抗，评测看最终世界状态与 `pass^k`，追踪走 OpenTelemetry GenAI；
+   - 发版运维配齐 `macos-15-intel` 交叉编译（避开已退役的 `macos-14` 与 arm64 排队拥堵）、5 阶段上游 Canary 自动 `git bisect`、5 天冷却期分组 Dependabot、三端签名公证、GitHub Artifact Attestations（SLSA）与防劫持安全更新链。
+
+---
+
+## 从五个真实项目里打磨出来的经验
+
+这套原则并非空中楼阁，每一条都对应现网扫出的真实 Bug 与工程取舍（完整 6 类 40+ 真虫账本与业界对照见 [第 07 篇](docs/07-real-bugs-and-industry-playbook.md)）：
+
+| 项目 | 形态 | 重点淬炼了哪一块原则 |
+| --- | --- | --- |
+| **[pica](https://github.com/cyber-fishing/pica)** | 30 万+行 Rust 原生 GPU 文档工作台 | 五层强连通状态图（`G1–G6` + `S1–S8`）、五支柱自动化 UI 审计与 12 条 `planted_bug` 反证、`<50ms` 静态架构治理、真实尺度内存基线、`macos-15-intel` 交叉发版与上游 Canary |
+| **[retty](https://github.com/cyber-fishing/retty)** | 跨平台原生终端与 SSH 守护进程 | 零 I/O 核心 12,000 步图游走、`ddmin` 1-minimal 缩减、整包 vs. 碎片差分 + Nightly `cargo-fuzz`、旧 Daemon 活会话滚动升级、真机四态诚实报告与 40 位 SHA 固定 CI |
+| **mm** | Python 金融数据湖 + React/Playwright 多端终端 | 8 个零 I/O 纯核 AST 守卫、独立 `Backtrader` 双引擎对账、17 条永久回归哨兵、95% 零 DOM 纯核 `U1–U4` + 5% Playwright 全项目改造闭环与 `page.route` 乱序竞态 |
+| **sakana** | macOS 原生 GPU 启动器 | 正交小图 + 全栈无头猴子、Sparkle EdDSA 签名与 `appcast.xml` 最后上传防 404、上游自动 Canary 与二分定位 |
+| **pkuhub** | 全栈 Web 知识平台 | 数据库空库 + 生产副本双轨迁移与防 SQLite 级联删、AuthZ/IDOR 安全监控与 NAT 防误杀、反“AI 味”三数减法 UX 重设计 |
+
+---
+
+## 3 分钟接入你的项目
+
+本仓库**刻意不塞语言框架、示例代码仓或样板脚本**，保持纯原则、语言无关、零维护债——把判据和验收红线交给 AI，由它按你项目的真实语言（Rust / TypeScript / Python / Go 等）现场生成实现。
+
+1. **放进项目红线**：将 [templates/AGENTS.md](templates/AGENTS.md) 复制到你的项目根目录，把验证命令替换成项目实际命令。
+2. **装上 AI Skill**：将 [skills/graph-harness/SKILL.md](skills/graph-harness/SKILL.md) 安装给你的 AI 编程助手（Antigravity / Claude Code / Codex）。
+3. **挑 1 个痛感最强的模块开干**（更多场景提示词与上手步骤见 [逻辑总览与 3 分钟上手](docs/getting-started.md)）：
+   - **改 UI 老项目**：先用 Playwright 对核心路由拍多视口基线 → 抽零 DOM 纯核跑随机游走 → 接五维 UI 体检与 UX 减法逐页改造；
+   - **治后端竞态**：先切 1 个无 I/O 纯核 + 画 3–6 节点小图（`SCC==1` + 故障边）→ 挂随机游走、`ddmin` 缩减与核心覆盖率棘轮；
+   - **上 Agent / 跨平台发版**：先锁工具乐观锁/权限边界 + `pass^k` 回归 Eval + OTel 追踪，再配 `macos-15-intel` 交叉 CI 与冷却期 Dependabot。
+
+---
+
+## 13 篇分块原则导航
+
+完整阅读推荐访问 **[在线文档站（支持中文搜索、暗亮主题与交互式 Mermaid 图表）](https://cyber-fishing.github.io/graph-harness/)**，也可以直接在仓库 `docs/` 下阅读（文档站直接以 `docs/` 为唯一真源构建）：
+
+- **入门必读**：[逻辑总览与 3 分钟落地指南](docs/getting-started.md)
+
+### Part I · 架构底座与程序图化
+
+| 篇目 | 解决什么问题 |
+| --- | --- |
+| [01 · 先把“不变的”和“会变的”切开](docs/01-immutability-first.md) | 零号原则：用 3 条最小边界把高危状态关进无 I/O 纯核，放飞 70% 普通代码 |
+| [02 · 怎么把程序画成图](docs/02-program-as-graph.md) | 节点四要素契约、`SCC==1` + 有界 BFS 归零、正交小图防状态爆炸、Web/GUI/CLI 建图实操 |
+
+### Part II · 核心测试引擎与反水测试闭环
+
+| 篇目 | 解决什么问题 |
+| --- | --- |
+| [03 · 图上随机行走、反水测试铁律与自动最小缩减](docs/03-random-walk-and-invariants.md) | 开放空间 `Always+Sometimes` 随机撞 vs. 封闭预期集 100% 穷尽 + 5 类低成本 Oracle + `ddmin` |
+| [04 · 双覆盖率、种 Bug 自证与防共谋](docs/04-coverage-and-mutation.md) | 图覆盖与代码覆盖棘轮（拦截新增 0 覆盖文件）、`planted_bug` 反证、变异抽检与 4 条防共谋红线 |
+| [05 · 分级落地：保住速度与表现力](docs/05-progressive-adoption.md) | 三级风险分级 + 独立接缝层、四个真实项目取舍与老项目一天渐进引入路径 |
+
+### Part III · 全栈质量防线（UI、治理、深水区与上线升级）
+
+| 篇目 | 解决什么问题 |
+| --- | --- |
+| [06 · 用 Playwright 与五维 UI 审计闭环改造整个项目](docs/06-ui-audit-and-playwright-refactoring.md) | 95% 零 DOM 纯核 + 5% Playwright 五维体检（`R/H/G&S/A/F&B`）、`S1–S5` 滚动铁律与 6 步改造闭环 |
+| [07 · 真实猎虫账本与业界顶尖测试经验](docs/07-real-bugs-and-industry-playbook.md) | 6 大类 40+ 真虫 → 强制覆盖映射；Antithesis / FDB / TigerBeetle / QuickCheck / Hypothesis / Playwright 对照 |
+| [09 · 机械架构治理、契约零漂移与测试自身反 Flaky 卫生](docs/09-governance-contracts-and-hygiene.md) | `<50ms` 编译前静态防腐化门禁、公开标准合规集、契约零漂移、真实环回替身与 40 位 SHA CI 卫生 |
+| [10 · 深水区质量防线：CI 分层、字节级 Fuzz、性能内存与安全权限矩阵](docs/10-deep-testing-perf-and-security.md) | PR 快门 vs. Nightly 字节 Fuzz、真实尺度尾延迟/内存归还/背压、AuthZ/IDOR、金丝雀防泄密与反滥用 |
+| [11 · 跨版本升级、数据库迁移、真机接缝与反“AI 味”UX 减法改造](docs/11-upgrades-migrations-seams-and-ux.md) | DB 空库+生产副本双轨迁移与防 SQLite 级联删、旧 Daemon 滚动升级、真机四态诚实报告与三数 UX 减法 |
+
+### Part IV · AI Agent 评测可观测与“活着的项目”发版运维
+
+| 篇目 | 解决什么问题 |
+| --- | --- |
+| [08 · 让项目“活着”：macOS 交叉编译、上游高速追踪与依赖机器人](docs/08-living-project-ci-and-deps.md) | `macos-14` 退役后的 `macos-15`/`macos-15-intel` 交叉编译序列、5 阶段上游 Canary+Bisect 与冷却期 Dependabot |
+| [12 · LLM Agent 工具调用、评测测试（Evals）与全链路可观测性](docs/12-llm-agent-evals-and-observability.md) | 确定性工具边界与 VCR/IPI 安全对抗、三层评分器与 `pass@k` vs. `pass^k`、OpenTelemetry GenAI 与熔断 |
+| [13 · 多平台打包、代码签名、公证与防劫持发布流水线](docs/13-multiplatform-packaging-signing-and-release.md) | 单一版本真源、Draft 先传后验、SLSA Attestation、macOS/Windows/Linux 签名公证与防劫持更新 8 红线 |
+
+---
+
+## 本地预览文档站
+
+文档站使用 VitePress，以 `docs/` 为唯一真源构建，推送 `main` 后由 [`.github/workflows/docs-site.yml`](.github/workflows/docs-site.yml) 自动部署到 GitHub Pages：
+
+```sh
+cd website
+npm ci
+npm run docs:dev     # 本地预览（热更新 + 实时 Mermaid 渲染）
+npm run docs:build   # 生产构建并校验零断链
 ```
 
 ---
 
-## 分块原则文档导航（4 大板块 · 共 13 篇）
-
-### Part I · 架构底座与程序图化
-
-| 篇目 | 解决什么问题 | 什么时候看 |
-| --- | --- | --- |
-| [01 · 先把“不变的”和“会变的”切开](docs/01-immutability-first.md) | 为什么几十万行代码一旦有竞态就扑朔迷离？怎么用 3 条最小边界把可变量关进无 I/O 纯核，又不绑死代码写法 | **必读第一篇**（零号总原则） |
-| [02 · 怎么把程序画成图](docs/02-program-as-graph.md) | 节点四要素契约（呈现态 / 默认全拒 / 退出清理 / 真源权限矩阵）、双拓扑红线（`SCC == 1` + 有界 BFS 归零）、Web/GUI/CLI 怎么画、什么根本不用画图 | 给新模块或老模块建图前看 |
-
-### Part II · 核心测试引擎与反水测试闭环
-
-| 篇目 | 解决什么问题 | 什么时候看 |
-| --- | --- | --- |
-| [03 · 图上随机行走、反水测试铁律与自动最小缩减](docs/03-random-walk-and-invariants.md) | **反水测试覆盖铁律**（开放空间 `Always+Sometimes` 随机撞 vs. 封闭预期集 100% 穷尽）+ 5 类正确性锚点 + 严格 1-minimal `ddmin` 缩减 | 设计核心测试体系时看 |
-| [04 · 双覆盖率、种 Bug 自证与防共谋](docs/04-coverage-and-mutation.md) | 图覆盖与代码覆盖率棘轮（含拦截新增 0 覆盖文件）、`planted_bug_*` 审计器反证、变异抽检与 4 条防 AI 同源共谋人审红线 | 建立质量门禁与 AI 自愈闭环时看 |
-| [05 · 分级落地：保住速度与表现力](docs/05-progressive-adoption.md) | 70% 普通代码、15% 核心算子、15% 高危核心 + 独立接缝/UI 审计层怎么分级启用？`pica` / `retty` / `mm` / `sakana` 实战取舍与一天引入路径 | 准备把这套原则用到实际项目时看 |
-
-### Part III · 全栈质量防线（UI、治理、深水区与升级）
-
-| 篇目 | 解决什么问题 | 什么时候看 |
-| --- | --- | --- |
-| [06 · 用 Playwright 与五维 UI 审计闭环改造整个项目](docs/06-ui-audit-and-playwright-refactoring.md) | 95% 零 DOM 纯核 + 5% Playwright/无头 UI 双速架构、五维体检（`R / H / G&S / A / F&B`）、`S1–S5` 滚动弹窗铁律、大改整个项目的 6 步闭环 | 准备改造/重写 Web 或桌面 UI 时看 |
-| [07 · 真实猎虫账本与业界顶尖测试经验](docs/07-real-bugs-and-industry-playbook.md) | 实战扫出的 6 大类 40+ 真 Bug → 强制测试覆盖映射；Antithesis / FDB / TigerBeetle / QuickCheck / Hypothesis / `@xstate/test` / Zed GPUI 一线经验对照 | 补齐测试盲区或调研业界实践时看 |
-| [09 · 机械架构治理、契约零漂移与测试自身反 Flaky 卫生](docs/09-governance-contracts-and-hygiene.md) | `<50ms` 编译前静态门禁（文件/测试行数棘轮、纯度、单写者、许可证、CLI 懒加载、双向 i18n、僵尸脚本）；公开标准合规集、契约零漂移、真实环回替身；反 Flaky 与 Actions 40 位 SHA 锁定 | 防止仓库随迭代腐化与测试偶发抖动时看 |
-| [10 · 深水区质量防线：CI 分层、字节级 Fuzz、性能内存与安全权限矩阵](docs/10-deep-testing-perf-and-security.md) | PR 快门 vs. Nightly 深水战役、字节级覆盖引导 Fuzz（`cargo-fuzz`/libFuzzer）、尾延迟/内存归还/缓存上限/背压预算、AuthZ/IDOR 权限矩阵、金丝雀防泄密与反滥用自动处置 | 上线生产级服务或处理大文件/不可信输入时看 |
-| [11 · 跨版本升级、数据库迁移、真机接缝与反“AI 味”UX 减法改造](docs/11-upgrades-migrations-seams-and-ux.md) | 数据库空库+生产副本双轨迁移与防 SQLite 级联删、旧 Daemon 活会话滚动升级、无头 vs. 真机接缝与四态诚实报告、反“AI 味”三数减法预算与 UX 任务流改造 | 准备发大版本、做 DB 迁移或整治 AI 味界面时看 |
-
-### Part IV · AI Agent 评测可观测与“活着的项目”发版运维
-
-| 篇目 | 解决什么问题 | 什么时候看 |
-| --- | --- | --- |
-| [08 · 让项目“活着”：macOS 交叉编译、上游高速追踪与依赖机器人](docs/08-living-project-ci-and-deps.md) | `macos-14` 退役后的 `macos-15` / `macos-15-intel` 交叉编译序列与 6 大防坑、高频上游 5 阶段 Canary + 自动 `git bisect` + 自动同步、低噪音冷却期 Dependabot | 搭建长期演进项目的持续集成与依赖治理时看 |
-| [12 · LLM Agent 工具调用、评测测试（Evals）与全链路可观测性](docs/12-llm-agent-evals-and-observability.md) | 确定性工具门控（四级写权限/乐观锁/沙箱）与 VCR 回放/IPI 越狱对抗、三层评分器与 `pass@k` vs. `pass^k`、能力/回归评测分离、OpenTelemetry GenAI 追踪树与成本/死循环熔断 | 开发包含大模型工具调用与自主 Agent 的系统时看 |
-| [13 · 多平台打包、代码签名、公证与防劫持发布流水线](docs/13-multiplatform-packaging-signing-and-release.md) | 单一版本真源、Draft 先传后验与 SLSA Attestation 溯源；macOS `notarytool`/Homebrew/零隔离脚本、Windows SignPath/Azure Trusted Signing/MSI、Linux DEB/回滚、防劫持应用内更新 8 条红线 | 准备多平台打包、代码签名、公证与正式发版时看 |
-
----
-
-## 直接可用的两份资产
-
-| 路径 | 用途 |
-| --- | --- |
-| [skills/graph-harness/SKILL.md](skills/graph-harness/SKILL.md) | 可直接安装给 Antigravity / Claude Code / Codex 的原生 Skill，覆盖全套 4 大板块工程与测试纪律 |
-| [templates/AGENTS.md](templates/AGENTS.md) | 可直接复制到任何项目根目录的协作红线模板 |
+<div align="center">
+  <sub>由 <a href="https://github.com/cyber-fishing">cyber-fishing</a> 维护 · 纯原则、零框架绑架、为强 AI 时代而写。</sub>
+</div>
