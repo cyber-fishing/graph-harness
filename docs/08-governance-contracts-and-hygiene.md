@@ -2,7 +2,7 @@
 
 > 很多团队明明写了单元测试，半年后仓库还是腐烂成一团泥：单文件涨到 3,000 行、AI 顺手写满 `allow(dead_code)`、后台任务 `spawn` 出去没人回收、前后端接口字段悄悄对不上、CI 测试隔三岔五因为 `sleep(500ms)` 偶发红灯导致大家习惯性点“重跑”。
 >
-> 这一篇把 [pica](https://github.com/cyber-fishing/pica)、[retty](https://github.com/cyber-fishing/retty) 与 **mm** 沉淀出来的三类“底座卫生原则”讲透：**编译前毫秒级静态架构治理**、**对外契约与合规语料零漂移**，以及**测试与 CI 自身的反抖动（Anti-Flaky）和供应链安全纪律**。
+> 这一篇把 [pica](https://github.com/isitlive/pica)、[retty](https://github.com/isitlive/retty) 与 **mm** 沉淀出来的三类“底座卫生原则”讲透：**编译前毫秒级静态架构治理**、**对外契约与合规语料零漂移**，以及**测试与 CI 自身的反抖动（Anti-Flaky）和供应链安全纪律**。
 
 ---
 

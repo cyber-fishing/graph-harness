@@ -6,7 +6,7 @@
 > 3. **逻辑全对但性能崩盘**：大文件编辑卡顿 58 秒、关掉页面内存不归还、后台洪流饿死前台输入；
 > 4. **权限越界、路径穿越、日志泄密与高频刷接口**。
 >
-> 这一篇整合 [pica](https://github.com/cyber-fishing/pica)、[retty](https://github.com/cyber-fishing/retty) 与 `pkuhub` 的现网实战，补齐 **CI 节奏分层**、**字节级 Fuzz**、**真实尺度性能与内存基线**、以及 **安全与滥用防护测试**。
+> 这一篇整合 [pica](https://github.com/isitlive/pica)、[retty](https://github.com/isitlive/retty) 与 `pkuhub` 的现网实战，补齐 **CI 节奏分层**、**字节级 Fuzz**、**真实尺度性能与内存基线**、以及 **安全与滥用防护测试**。
 
 ---
 

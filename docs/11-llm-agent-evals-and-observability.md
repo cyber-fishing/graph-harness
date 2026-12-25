@@ -4,7 +4,7 @@
 > - **用传统单元测试套大模型**：模型每次措辞和调用顺序都会轻微变化，写死字符串断言一跑就碎；
 > - **干脆放弃自动化测试，靠“人工问两句感觉还行”**：上线后模型突然死循环烧干预算、把旧版本数据盲写覆盖、或者被网页/邮件里的一句恶意文本劫持去调危险工具。
 >
-> 本篇把 `graph-harness` 原则延伸到 AI Agent 系统，融合 [pica](https://github.com/cyber-fishing/pica)（CLI-First 语义内核 + 乐观锁 + 四级写权限）、**mm**（外部 Agent 自注册 Hook/Watch + `dry_run` 隔离）、Anthropic *Demystifying evals for AI agents*（2026）、Sierra **$\tau$-bench** 以及 **OpenTelemetry GenAI 语义规范**，讲清 **工具调用边界、分层评测体系（Evals）与全链路可观测性** 的落地标准。
+> 本篇把 `graph-harness` 原则延伸到 AI Agent 系统，融合 [pica](https://github.com/isitlive/pica)（CLI-First 语义内核 + 乐观锁 + 四级写权限）、**mm**（外部 Agent 自注册 Hook/Watch + `dry_run` 隔离）、Anthropic *Demystifying evals for AI agents*（2026）、Sierra **$\tau$-bench** 以及 **OpenTelemetry GenAI 语义规范**，讲清 **工具调用边界、分层评测体系（Evals）与全链路可观测性** 的落地标准。
 
 ---
 

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本仓库维护 `cyber-fishing` 的 **graph-harness** 工程思路与测试判据手册、原生 AI Skill、可裁剪的协作模板，以及直接以 `docs/` 为唯一真源的 VitePress 文档站。
+本仓库维护 `isitlive` 的 **graph-harness** 工程思路与测试判据手册、原生 AI Skill、可裁剪的协作模板，以及直接以 `docs/` 为唯一真源的 VitePress 文档站。
 
 ## 写作与维护红线
 

@@ -8,14 +8,14 @@
   <p><em>Language-agnostic architecture boundaries, anti-tautology graph testing, 5-pillar UI auditing,<br>LLM agent evals &amp; observability, and living-project CI/DevOps principles.</em></p>
 
   <p>
-    <a href="https://cyber-fishing.github.io/graph-harness/"><img src="https://img.shields.io/badge/docs-VitePress%20Site-475896" alt="VitePress Docs Site"></a>
+    <a href="https://isitlive.github.io/graph-harness/"><img src="https://img.shields.io/badge/docs-VitePress%20Site-475896" alt="VitePress Docs Site"></a>
     <a href="docs/getting-started.md"><img src="https://img.shields.io/badge/handbook-5%20Core%20%2B%209%20Topics-2d3548" alt="5 Core + 9 Topics"></a>
     <a href="skills/graph-harness/SKILL.md"><img src="https://img.shields.io/badge/AI%20Skill-ready-2e7d5b" alt="AI Skill Ready"></a>
     <a href="AGENTS.md"><img src="https://img.shields.io/badge/principles-language%20agnostic-556270" alt="Language Agnostic Principles"></a>
   </p>
 
   <p>
-    <a href="https://cyber-fishing.github.io/graph-harness/">在线文档站</a> ·
+    <a href="https://isitlive.github.io/graph-harness/">在线文档站</a> ·
     <a href="docs/getting-started.md">逻辑总览与 3 分钟上手</a> ·
     <a href="#核心逻辑四步咬合">核心逻辑</a> ·
     <a href="#14-篇分块原则导航5-篇核心心法--9-篇专题参考">14 篇导航</a> ·
@@ -67,8 +67,8 @@ flowchart LR
 
 | 孵化项目 | 形态 | 重点淬炼了哪一块思路 |
 | --- | --- | --- |
-| **[pica](https://github.com/cyber-fishing/pica)** | 30 万+行 Rust 原生 GPU 文档工作台 | 五层强连通状态图（`G1–G6` + `S1–S8`）、五支柱自动化 UI 审计与 12 条 `planted_bug` 反证、`<50ms` 静态架构治理、真实尺度内存基线、`macos-15-intel` 交叉发版与上游 Canary |
-| **[retty](https://github.com/cyber-fishing/retty)** | 跨平台原生终端与 SSH 守护进程 | 零 I/O 核心 12,000 步图游走、`ddmin` 1-minimal 缩减、整包 vs. 碎片差分 + Nightly `cargo-fuzz`、旧 Daemon 活会话滚动升级、真机四态诚实报告与 40 位 SHA 固定 CI |
+| **[pica](https://github.com/isitlive/pica)** | 30 万+行 Rust 原生 GPU 文档工作台 | 五层强连通状态图（`G1–G6` + `S1–S8`）、五支柱自动化 UI 审计与 12 条 `planted_bug` 反证、`<50ms` 静态架构治理、真实尺度内存基线、`macos-15-intel` 交叉发版与上游 Canary |
+| **[retty](https://github.com/isitlive/retty)** | 跨平台原生终端与 SSH 守护进程 | 零 I/O 核心 12,000 步图游走、`ddmin` 1-minimal 缩减、整包 vs. 碎片差分 + Nightly `cargo-fuzz`、旧 Daemon 活会话滚动升级、真机四态诚实报告与 40 位 SHA 固定 CI |
 | **mm** | Python 金融数据湖 + React/Playwright 多端终端 | 8 个零 I/O 纯核 AST 守卫、独立 `Backtrader` 双引擎对账、17 条永久回归哨兵、95% 零 DOM 纯核 `U1–U4` + 5% Playwright 全项目改造闭环与 `page.route` 乱序竞态 |
 | **sakana** | macOS 原生 GPU 启动器 | 正交小图 + 全栈无头猴子、Sparkle EdDSA 签名与 `appcast.xml` 最后上传防 404、上游自动 Canary 与二分定位 |
 | **pkuhub** | 全栈 Web 知识平台 | 数据库空库 + 生产副本双轨迁移与防 SQLite 级联删、AuthZ/IDOR 安全监控与 NAT 防误杀、反“AI 味”三数减法 UX 重设计 |
@@ -87,7 +87,7 @@ flowchart LR
 
 ## 14 篇分块原则导航（5 篇核心心法 + 9 篇专题参考）
 
-完整阅读推荐访问 **[在线文档站（支持中文搜索、暗亮主题与交互式 Mermaid 图表）](https://cyber-fishing.github.io/graph-harness/)**，也可以直接在仓库 `docs/` 下阅读（文档站以 `docs/` 为唯一真源构建）：
+完整阅读推荐访问 **[在线文档站（支持中文搜索、暗亮主题与交互式 Mermaid 图表）](https://isitlive.github.io/graph-harness/)**，也可以直接在仓库 `docs/` 下阅读（文档站以 `docs/` 为唯一真源构建）：
 
 - **入门必读**：[逻辑总览与 3 分钟落地指南](docs/getting-started.md)
 
@@ -145,5 +145,5 @@ npm run docs:build   # 生产构建并校验零断链
 ---
 
 <div align="center">
-  <sub>由 <a href="https://github.com/cyber-fishing">cyber-fishing</a> 维护 · 只给思路与判据、不绑具体写法、定期删冗。</sub>
+  <sub>由 <a href="https://github.com/isitlive">isitlive</a> 维护 · 只给思路与判据、不绑具体写法、定期删冗。</sub>
 </div>

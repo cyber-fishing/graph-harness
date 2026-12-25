@@ -4,7 +4,7 @@
 > 1. **一改布局，原先手写的 200 条 E2E 脚本全碎**，修测试比写功能还慢；
 > 2. **肉眼看了一圈觉得挺好看，一上线用户窄屏溢出、点按钮没反应、快速切页时旧接口慢包把新页面盖掉了。**
 >
-> 这一篇整合了 [pica](https://github.com/cyber-fishing/pica) 的五支柱自动化 UI 审计体系（`G / S / E / H / R`）、[mm](https://github.com/cyber-fishing/mm) 的零 DOM 纯核 + Playwright 真实浏览器图行走实战，以及 `pkuhub` 的全站路由与多视口巡检经验，讲清楚**怎么用 Playwright（或原生无头 UI 引擎）做 UI 全面测试，以及怎么用它护航整个项目的大改与重构**。
+> 这一篇整合了 [pica](https://github.com/isitlive/pica) 的五支柱自动化 UI 审计体系（`G / S / E / H / R`）、[mm](https://github.com/isitlive/mm) 的零 DOM 纯核 + Playwright 真实浏览器图行走实战，以及 `pkuhub` 的全站路由与多视口巡检经验，讲清楚**怎么用 Playwright（或原生无头 UI 引擎）做 UI 全面测试，以及怎么用它护航整个项目的大改与重构**。
 
 ---
 

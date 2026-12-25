@@ -69,11 +69,11 @@ export default defineConfig({
         items: [
           {
             text: 'AI 原生 Skill (SKILL.md)',
-            link: 'https://github.com/cyber-fishing/graph-harness/blob/main/skills/graph-harness/SKILL.md',
+            link: 'https://github.com/isitlive/graph-harness/blob/main/skills/graph-harness/SKILL.md',
           },
           {
             text: '项目红线模板 (AGENTS.md)',
-            link: 'https://github.com/cyber-fishing/graph-harness/blob/main/templates/AGENTS.md',
+            link: 'https://github.com/isitlive/graph-harness/blob/main/templates/AGENTS.md',
           },
         ],
       },
@@ -144,11 +144,11 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/cyber-fishing/graph-harness' },
+      { icon: 'github', link: 'https://github.com/isitlive/graph-harness' },
     ],
 
     editLink: {
-      pattern: 'https://github.com/cyber-fishing/graph-harness/edit/main/docs/:path',
+      pattern: 'https://github.com/isitlive/graph-harness/edit/main/docs/:path',
       text: '在 GitHub 上编辑此页',
     },
 
@@ -160,7 +160,7 @@ export default defineConfig({
     darkModeSwitchLabel: '外观',
     footer: {
       message: '纯原则 · 语言无关 · 从真实大型项目提炼的 AI 时代工程与测试体系',
-      copyright: 'Copyright © cyber-fishing/graph-harness',
+      copyright: 'Copyright © isitlive/graph-harness',
     },
   },
 })

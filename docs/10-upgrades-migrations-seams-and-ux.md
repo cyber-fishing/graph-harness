@@ -2,7 +2,7 @@
 
 > 很多软件在“全新空环境 + 无头仿真”里跑得像瑞士手表，可一旦交给老用户升级，立刻露馅：旧版本配置把新版打崩、数据库迁移把线上关联表全级联删空、旧后台进程和新客户端协议对不上、在 macOS Retina 屏或中文输入法下光标跑偏、或者 AI 改完的界面虽然“不报错不溢出”，却满屏花哨卡片和彩虹徽标、主次动作倒挂。
 >
-> 这一篇整合 [retty](https://github.com/cyber-fishing/retty)、[pica](https://github.com/cyber-fishing/pica) 与 `pkuhub` 的上线血泪经验，补齐 **跨版本升级与数据库迁移测试**、**真机接缝验收边界与诚实报告纪律**，以及 **Playwright 改项目时必须同步守住的反“AI 味”UX 减法原则**。
+> 这一篇整合 [retty](https://github.com/isitlive/retty)、[pica](https://github.com/isitlive/pica) 与 `pkuhub` 的上线血泪经验，补齐 **跨版本升级与数据库迁移测试**、**真机接缝验收边界与诚实报告纪律**，以及 **Playwright 改项目时必须同步守住的反“AI 味”UX 减法原则**。
 
 ---
 

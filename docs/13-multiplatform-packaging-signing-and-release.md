@@ -2,7 +2,7 @@
 
 > 很多开源和商业桌面/CLI 项目在开发机上跑得很欢，一到发版就出事故：Git Tag 和二进制 `--version` 对不上、macOS 打包漏签内嵌辅助工具被 Gatekeeper 拦死、Windows 触发 SmartScreen 红色大警告、Linux DEB 卸载把用户目录误删、或者先传了 `appcast.xml` 导致用户刷到新版本却下载 404。
 >
-> 这一篇综合 [pica](https://github.com/cyber-fishing/pica)（`desktop-release.yml`）、[retty](https://github.com/cyber-fishing/retty)（`desktop-packages.yml`）、[sakana](https://github.com/cyber-fishing/sakana)（`release.yml`）的现网发布流水线，以及 2026 年跨平台代码签名与供应链溯源标准，给出**一套从打 Tag 到用户安全更新的端到端发布原则**。
+> 这一篇综合 [pica](https://github.com/isitlive/pica)（`desktop-release.yml`）、[retty](https://github.com/isitlive/retty)（`desktop-packages.yml`）、[sakana](https://github.com/isitlive/sakana)（`release.yml`）的现网发布流水线，以及 2026 年跨平台代码签名与供应链溯源标准，给出**一套从打 Tag 到用户安全更新的端到端发布原则**。
 
 ---
 

@@ -17,7 +17,7 @@ hero:
       link: /01-immutability-first
     - theme: alt
       text: GitHub 仓库
-      link: https://github.com/cyber-fishing/graph-harness
+      link: https://github.com/isitlive/graph-harness
 
 features:
   - title: 先切界，保住 70% 代码表达力
@@ -58,8 +58,8 @@ flowchart LR
 
 | 孵化项目 | 项目形态 | 重点验证了这套体系的哪一块？ |
 | --- | --- | --- |
-| **[pica](https://github.com/cyber-fishing/pica)** | 30 万+行 Rust 原生 GPU 文档工作台 | 五层强连通状态图（`G1–G6` + `S1–S8`）、五支柱自动化 UI 审计与 12 条 `planted_bug` 反证、`<50ms` 静态治理、真实尺度内存基线、`macos-15-intel` 交叉发版与上游 Canary |
-| **[retty](https://github.com/cyber-fishing/retty)** | 跨平台原生终端与 SSH 守护进程 | 零 I/O 核心 12,000 步图游走、`ddmin` 1-minimal 缩减、整包 vs. 碎片差分与 `cargo-fuzz` Nightly、旧 Daemon 带活会话滚动升级、真机四态诚实报告与 40 位 SHA 固定 CI |
+| **[pica](https://github.com/isitlive/pica)** | 30 万+行 Rust 原生 GPU 文档工作台 | 五层强连通状态图（`G1–G6` + `S1–S8`）、五支柱自动化 UI 审计与 12 条 `planted_bug` 反证、`<50ms` 静态治理、真实尺度内存基线、`macos-15-intel` 交叉发版与上游 Canary |
+| **[retty](https://github.com/isitlive/retty)** | 跨平台原生终端与 SSH 守护进程 | 零 I/O 核心 12,000 步图游走、`ddmin` 1-minimal 缩减、整包 vs. 碎片差分与 `cargo-fuzz` Nightly、旧 Daemon 带活会话滚动升级、真机四态诚实报告与 40 位 SHA 固定 CI |
 | **mm** | Python 金融数据湖 + React/Playwright 多端终端 | 8 个零 I/O 纯核 AST 守卫、双引擎 `Backtrader` 对账、17 条永久回归哨兵、95% 零 DOM 纯核 `U1–U4` + 5% Playwright 全项目改造闭环与 `page.route` 乱序竞态 |
 | **sakana** | macOS 原生 GPU 启动器 | 正交小图 + 全栈无头猴子、Sparkle EdDSA 签名与 `appcast.xml` 最后上传防 404、上游自动 Canary 与二分定位 |
 | **pkuhub** | 全栈 Web 知识平台 | 数据库空库 + 生产副本双轨迁移与防 SQLite 级联删、AuthZ/IDOR 安全监控与 NAT 防误杀、反“AI 味”三数减法 UX 重设计 |

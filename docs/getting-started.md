@@ -44,12 +44,12 @@ flowchart TD
 
 本仓库刻意不塞语言框架、示例代码仓或业务脚本，只维护三份高密度真源：
 - **14 篇分块原则文档**（本站点全部页面均直接由仓库 `docs/` 构建，零重复拷贝）；
-- **[AI 原生 Skill（`skills/graph-harness/SKILL.md`）](https://github.com/cyber-fishing/graph-harness/blob/main/skills/graph-harness/SKILL.md)**：要求 AI **先诊断项目痛点、按需裁剪再建议落地**，绝不机械照搬全套；
-- **[可裁剪的项目协作红线模板（`templates/AGENTS.md`）](https://github.com/cyber-fishing/graph-harness/blob/main/templates/AGENTS.md)**：按你项目的规模删掉无关条目后放进根目录即可。
+- **[AI 原生 Skill（`skills/graph-harness/SKILL.md`）](https://github.com/isitlive/graph-harness/blob/main/skills/graph-harness/SKILL.md)**：要求 AI **先诊断项目痛点、按需裁剪再建议落地**，绝不机械照搬全套；
+- **[可裁剪的项目协作红线模板（`templates/AGENTS.md`）](https://github.com/isitlive/graph-harness/blob/main/templates/AGENTS.md)**：按你项目的规模删掉无关条目后放进根目录即可。
 
 ### 立即动手三步
-1. **放进裁剪版红线**：拷贝 [`templates/AGENTS.md`](https://github.com/cyber-fishing/graph-harness/blob/main/templates/AGENTS.md) 到项目根目录，**删掉与你项目无关的条目**，替换验证命令。
-2. **给 AI 装上 Skill**：将 [`skills/graph-harness/SKILL.md`](https://github.com/cyber-fishing/graph-harness/blob/main/skills/graph-harness/SKILL.md) 安装到你的 AI 编程助手（Antigravity / Claude Code / Codex）。
+1. **放进裁剪版红线**：拷贝 [`templates/AGENTS.md`](https://github.com/isitlive/graph-harness/blob/main/templates/AGENTS.md) 到项目根目录，**删掉与你项目无关的条目**，替换验证命令。
+2. **给 AI 装上 Skill**：将 [`skills/graph-harness/SKILL.md`](https://github.com/isitlive/graph-harness/blob/main/skills/graph-harness/SKILL.md) 安装到你的 AI 编程助手（Antigravity / Claude Code / Codex）。
 3. **让 AI 先诊断、再挑 1 个最痛切入点**：
 
 ::: tip 场景 A：改造或重构一个带前端 UI 的老项目

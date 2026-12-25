@@ -1,7 +1,7 @@
 # 05 · 分级落地：保住开发速度与语言表现力
 
 > 最坏的工程规范，是把航天级的流程强行套在每个按钮和工具脚本上。
-> `graph-harness` 之所以在 [pica](https://github.com/cyber-fishing/pica)（30 万+行本地桌面工作台）、[retty](https://github.com/cyber-fishing/retty)（跨平台终端与 SSH 守护进程）、[mm](https://github.com/cyber-fishing/mm)（Python 金融数据湖 + React/Playwright 多端终端）和 [sakana](https://github.com/cyber-fishing/sakana)（macOS 原生启动器）里既快又稳，关键不是“处处形式化”，而是**把力气精准花在真正会出致命 Bug 的那 15%–30% 核心与关键接缝上，其余代码彻底放飞。**
+> `graph-harness` 之所以在 [pica](https://github.com/isitlive/pica)（30 万+行本地桌面工作台）、[retty](https://github.com/isitlive/retty)（跨平台终端与 SSH 守护进程）、[mm](https://github.com/isitlive/mm)（Python 金融数据湖 + React/Playwright 多端终端）和 [sakana](https://github.com/isitlive/sakana)（macOS 原生启动器）里既快又稳，关键不是“处处形式化”，而是**把力气精准花在真正会出致命 Bug 的那 15%–30% 核心与关键接缝上，其余代码彻底放飞。**
 
 ---
 
@@ -79,8 +79,8 @@ flowchart LR
 
 前五篇（Part I–II）构成了几乎所有项目都能直接受益的**底座心法**；从第 06 篇起（Part III–IV）是**专题参考手册**，遇到对应痛点再按需翻阅，不必一次全套硬塞：
 
-1. 阅读 [逻辑总览与 3 分钟落地指南](getting-started.md)，把 [`templates/AGENTS.md`](https://github.com/cyber-fishing/graph-harness/blob/main/templates/AGENTS.md) 复制到你的项目根目录，并将验证命令替换成项目实际命令。
-2. 给你的 AI 编程助手安装 [`skills/graph-harness/SKILL.md`](https://github.com/cyber-fishing/graph-harness/blob/main/skills/graph-harness/SKILL.md)。
+1. 阅读 [逻辑总览与 3 分钟落地指南](getting-started.md)，把 [`templates/AGENTS.md`](https://github.com/isitlive/graph-harness/blob/main/templates/AGENTS.md) 复制到你的项目根目录，并将验证命令替换成项目实际命令。
+2. 给你的 AI 编程助手安装 [`skills/graph-harness/SKILL.md`](https://github.com/isitlive/graph-harness/blob/main/skills/graph-harness/SKILL.md)。
 3. 挑痛感最强的 **1 个高危模块**，先和 AI 一起划清纯核边界与 3–6 节点正交小图，用你项目最自然的语言和工具落地，其余普通代码继续保持开发速度。
 
 下一篇（Part III 专题参考起点）：[06 · 用 Playwright 与五维 UI 审计闭环改造整个项目](06-ui-audit-and-playwright-refactoring.md)

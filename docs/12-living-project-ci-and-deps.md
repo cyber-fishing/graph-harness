@@ -3,7 +3,7 @@
 > 一个真正“活着”的项目，不是发完 `v1.0` 就停在那里——它会持续合代码、持续发多平台安装包、持续跟进高速演进的上游引擎、并且持续吸收生态里的安全补丁与小版本升级。
 > 如果没有把 **跨平台构建提速**、**上游自动化追踪与二分定位**、以及 **低噪音防投毒的依赖机器人** 做成机械流水线，项目很快就会被“macOS 排队超时”“上游一升就炸”“每周 30 个依赖 PR 刷屏”拖垮。
 >
-> 本篇提炼自 [pica](https://github.com/cyber-fishing/pica)、[retty](https://github.com/cyber-fishing/retty) 与 [sakana](https://github.com/cyber-fishing/sakana) 的现网实战；下方以 GitHub Actions 为参考示例给出序列结构与防坑思路，其他 CI 平台（GitLab CI / Buildkite 等）按同一逻辑等价实现即可。
+> 本篇提炼自 [pica](https://github.com/isitlive/pica)、[retty](https://github.com/isitlive/retty) 与 [sakana](https://github.com/isitlive/sakana) 的现网实战；下方以 GitHub Actions 为参考示例给出序列结构与防坑思路，其他 CI 平台（GitLab CI / Buildkite 等）按同一逻辑等价实现即可。
 
 ---
 
